@@ -1,70 +1,52 @@
-# 🛡️ Phishing Detection System (PDS)
+# Phishing Detection System (PDS)
 
-<p align="center">
-  <img src="pds-homepage.png" alt="PDS Homepage" width="850">
-</p>
+A C++ based cybersecurity web application that detects potentially suspicious URLs using rule-based heuristic analysis.
 
-<p align="center">
-  **Detect Phishing. Browse Safely.**
-  <br>
-  A C++ based web application that identifies potentially suspicious URLs using rule-based heuristic analysis.
-</p>
+## About the Project
 
-## 📸 Application Screenshots
+The Phishing Detection System analyzes website URLs and identifies potential phishing indicators.
 
-### 1. Homepage
+It calculates a risk score and displays a verdict, detected indicators, and safety recommendations.
 
-The main interface where users enter a website URL for analysis.
+## Key Features
 
-![PDS Homepage](pds-homepage.png)
+- URL analysis and risk scoring
+- Suspicious keyword detection
+- IP address detection
+- URL shortener detection
+- HTTP protocol checking
+- Suspicious character detection
+- Risk classification
+- Safety recommendations
 
-### 2. URL Analysis Result
+## Technologies Used
 
-The system displays the risk score, verdict, detected indicators, and safety recommendation.
+| Technology | Purpose |
+|---|---|
+| C++ | Detection logic |
+| Crow | Web framework |
+| CMake | Build configuration |
+| vcpkg | Dependency management |
+| HTML/CSS | User interface |
 
-![PDS Scan Result](pds-scan-result.png)
-
-## ✨ Key Features
-
-- URL analysis and risk scoring.
-- Suspicious keyword detection.
-- IP address-based URL detection.
-- URL shortener detection.
-- HTTP protocol checking.
-- Punycode and suspicious character detection.
-- Risk classification and verdict generation.
-- Safety recommendations.
-
-## ⚙️ Technologies Used
-
-- C++
-- Crow C++ Web Framework
-- CMake
-- vcpkg
-- HTML and CSS
-
-## 🔍 How It Works
+## How It Works
 
 1. User enters a website URL.
-2. The browser sends the URL to the server.
-3. The detection engine checks configured rule-based indicators.
+2. The server receives the URL.
+3. The detection engine checks configured indicators.
 4. Risk points are calculated.
-5. A verdict is generated.
-6. The result and safety recommendations are displayed.
+5. A verdict and safety recommendations are displayed.
 
-## 🧠 Detection Method
+## Project Architecture
 
-The system uses standalone rule-based heuristic assessment. It does not require a database or store submitted URLs.
+The application uses standalone rule-based heuristic assessment. It does not require a database or store submitted URLs.
 
-## 👩‍💻 Project Information
+## Project Information
 
-**Project:** Phishing Detection System  
-**Language:** C++  
-**Framework:** Crow  
-**Build System:** CMake  
-**Dependency Manager:** vcpkg  
-**Project Type:** Cybersecurity Web Application
+- **Project:** Phishing Detection System
+- **Language:** C++
+- **Framework:** Crow
+- **Build System:** CMake
+- **Detection Method:** Rule-Based Heuristic Analysis
 
----
-
-<p align="center">Developed as an academic Software Engineering project.</p>
+**Academic Software Engineering Project**
