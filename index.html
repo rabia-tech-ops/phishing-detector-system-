@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDS | Phishing Detection System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #071426;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 22px 8%;
+            border-bottom: 1px solid #20344e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+            .logo span {
+                color: white;
+            }
+
+        .status {
+            color: #4ade80;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 65px auto;
+            padding: 20px;
+        }
+
+        .tag {
+            text-align: center;
+            color: #38bdf8;
+            letter-spacing: 2px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 16px;
+        }
+
+            h1 span {
+                color: #38bdf8;
+            }
+
+        .description {
+            text-align: center;
+            color: #a9b8cc;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .scan-box, .result-card {
+            background: #10233b;
+            border: 1px solid #29435f;
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #38536e;
+            border-radius: 8px;
+            background: #071426;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+            input:focus {
+                border-color: #38bdf8;
+            }
+
+        button {
+            width: 100%;
+            margin-top: 17px;
+            padding: 16px;
+            background: #0284c7;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background: #0369a1;
+            }
+
+            button:disabled {
+                opacity: 0.6;
+                cursor: wait;
+            }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .result-card {
+            padding: 25px;
+        }
+
+        .result-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .verdict {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .safe {
+            color: #4ade80;
+        }
+
+        .suspicious {
+            color: #fbbf24;
+        }
+
+        .phishing {
+            color: #f87171;
+        }
+
+        .score {
+            color: #b9c8d9;
+            font-size: 14px;
+        }
+
+        .meter {
+            height: 10px;
+            background: #263c54;
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 20px;
+        }
+
+        .safe-bg {
+            background: #22c55e;
+        }
+
+        .suspicious-bg {
+            background: #f59e0b;
+        }
+
+        .phishing-bg {
+            background: #ef4444;
+        }
+
+        .section-title {
+            font-size: 16px;
+            margin: 22px 0 12px;
+        }
+
+        #reasons li {
+            color: #c1cede;
+            margin: 10px 0 10px 20px;
+            line-height: 1.5;
+        }
+
+        .advice {
+            background: #0a192b;
+            border-left: 4px solid #38bdf8;
+            padding: 16px;
+            border-radius: 6px;
+            color: #c1cede;
+            line-height: 1.6;
+        }
+
+        .notice {
+            text-align: center;
+            font-size: 12px;
+            color: #8293a8;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            color: #8293a8;
+            padding: 25px;
+            font-size: 13px;
+            border-top: 1px solid #20344e;
+        }
+
+        @media(max-width:600px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            main {
+                margin: 35px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">PDS <span>| Security</span></div>
+        <div class="status">● System Online</div>
+    </header>
+
+    <main>
+
+        <div class="tag">CYBERSECURITY • URL ANALYSIS</div>
+
+        <h1>Detect Phishing.<br><span>Browse Safely.</span></h1>
+
+        <p class="description">
+            Analyze website links and identify potential phishing
+            indicators before visiting suspicious websites.
+        </p>
+
+        <div class="scan-box">
+            <label for="url">Enter Website URL</label>
+
+            <input type="text" id="url"
+                   placeholder="https://example.com">
+
+            <button id="scanButton" onclick="scanURL()">
+                Analyze URL
+            </button>
+
+            <p class="notice">
+                This system analyzes URL-based indicators.
+                Do not enter passwords or personal information.
+            </p>
+        </div>
+
+        <div id="result">
+            <div class="result-card">
+
+                <div class="result-heading">
+                    <div>
+                        <div class="score">SCAN RESULT</div>
+                        <div id="verdict" class="verdict"></div>
+                    </div>
+
+                    <div id="score" class="score"></div>
+                </div>
+
+                <div class="meter">
+                    <div id="meterFill" class="meter-fill"></div>
+                </div>
+
+                <h3 class="section-title">Detected Indicators</h3>
+                <ul id="reasons"></ul>
+
+                <h3 class="section-title">Safety Recommendation</h3>
+                <div id="advice" class="advice"></div>
+
+                <p class="notice">
+                    This is an automated assessment, not a guarantee
+                    that a website is safe or malicious.
+                </p>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        Phishing Detection System (PDS) | Academic Project
+    </footer>
+
+    <script>
+        async function scanURL() {
+
+        const url = document.getElementById("url").value.trim();
+        const result = document.getElementById("result");
+        const button = document.getElementById("scanButton");
+
+        if (!url) {
+        alert("Please enter a URL first.");
+        return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Analyzing URL...";
+        result.style.display = "block";
+
+        document.getElementById("verdict").textContent =
+        "Scanning...";
+        document.getElementById("reasons").replaceChildren();
+        document.getElementById("advice").textContent =
+        "Please wait while the URL is analyzed.";
+
+        try {
+
+        const response = await fetch("/scan", {
+        method: "POST",
+        headers: {
+        "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ url: url })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+        throw new Error(data.error || "Scan request failed.");
+        }
+
+      if (!data.valid) {
+    document.getElementById("verdict").textContent =
+        data.error || "Invalid URL";
+
+    document.getElementById("reasons").replaceChildren();
+
+    document.getElementById("score").textContent = "";
+    document.getElementById("meterFill").style.width = "0%";
+
+    document.getElementById("advice").textContent =
+        "Please correct the URL and try again.";
+
+    return;
+}
+
+        const verdict = document.getElementById("verdict");
+        const meter = document.getElementById("meterFill");
+
+        verdict.textContent = data.verdict;
+
+        verdict.className = "verdict";
+        meter.className = "meter-fill";
+
+        if (data.verdict === "Likely Safe") {
+        verdict.classList.add("safe");
+        meter.classList.add("safe-bg");
+        document.getElementById("advice").textContent =
+        "No suspicious indicators were detected by the current checks. Still verify the website address before sharing personal information.";
+        }
+        else if (data.verdict === "Suspicious") {
+        verdict.classList.add("suspicious");
+        meter.classList.add("suspicious-bg");
+        document.getElementById("advice").textContent =
+        "Be careful. Avoid entering passwords, banking details or personal information until the website is independently verified.";
+        }
+        else {
+        verdict.classList.add("phishing");
+        meter.classList.add("phishing-bg");
+        document.getElementById("advice").textContent =
+        "High-risk indicators detected. Do not visit the website or provide personal information.";
+        }
+
+        document.getElementById("score").textContent =
+        "Risk Score: " + data.riskScore;
+
+        const percentage = Math.min(data.riskScore / 10 * 100, 100);
+        meter.style.width = percentage + "%";
+
+        const reasons = document.getElementById("reasons");
+        reasons.replaceChildren();
+
+        data.reasons.forEach(reason => {
+        const item = document.createElement("li");
+        item.textContent = reason;
+        reasons.appendChild(item);
+        });
+
+        }
+        catch (error) {
+        document.getElementById("verdict").textContent =
+        "Scan Error";
+
+        document.getElementById("reasons").textContent =
+        error.message;
+
+        document.getElementById("advice").textContent =
+        "Check your server connection and try again.";
+        }
+        finally {
+        button.disabled = false;
+        button.textContent = "Analyze URL";
+        }
+        }
+    </script>
+
+</body>
+</html>
